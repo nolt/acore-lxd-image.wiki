@@ -16,7 +16,7 @@ sudo snap list
 ```
 lxd inid
 ```  
-For most question asnerw default. Storage can be set up as loop device, but it's highly recommended to use sperate partition or disk as storage pool. If you can't' it's just fine, but be sure you have enough space on mount point "/" because loop device will be created in it.
+For most question asnerw default. Storage can be set up as loop device, but it's highly recommended to use sperate partition or disk as storage pool. If you can't' it's just fine, but be sure you have enough space on mount point "/" because loop device will be created in "/var/snap/lxd/common/lxd/disks/default.img".
 ![](https://github.com/nolt/acore-lxd-image/wiki/images/2a.png)
 
 - launching first container  
