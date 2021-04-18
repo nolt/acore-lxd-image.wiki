@@ -118,4 +118,5 @@ swap to second pane with "Ctrl+b o" or "Ctrl+b left/right" key combination and r
 tmux a -t ac
 ```
 
-Congratulation! Your AzerothCore server is runing on LXD container.
+Congratulation! Your AzerothCore server is runing on LXD container.  
+Remember to change IP in your game client.
