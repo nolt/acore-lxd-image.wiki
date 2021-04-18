@@ -1,5 +1,5 @@
 # Introduction
-How to install and configure manual:
+Manual: How to install and configure:
 - LXD container
 - AzerothCore server
 
