@@ -72,12 +72,12 @@ lxc start acserv
 ```
 lxc exec acserv bash
 ```
-- edit container network configuration (I use vim, but you can use any other favourite text based editor i.e. nano)
+- edit container network configuration using your text editor
 ```
 vim /etc/netplan/50-cloud-init.yaml
 ```
 ![](https://github.com/nolt/acore-lxd-image/wiki/images/37.png)
-it should look like this
+- add another interface called eth1 and set dhcp4 to "true", file should look like this
 ![](https://github.com/nolt/acore-lxd-image/wiki/images/38.png)
 - apply new configuration
 ```
