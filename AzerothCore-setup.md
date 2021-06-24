@@ -5,7 +5,7 @@ To install, compile and configure AzerothCore server on LXD container follow thi
 - update apt package list and install necessary packages  
 ```
 apt update
-apt install git cmake make gcc g++ clang libssl-dev libbz2-dev libreadline-dev libncurses-dev libace-6.* libace-dev mariadb-server mariadb-client libmariadb-dev libmariadbclient-dev libmariadb-dev-compat
+apt install git cmake make gcc g++ clang libssl-dev libbz2-dev libreadline-dev libncurses-dev libace-6.* libace-dev libboost-all-dev mariadb-server mariadb-client libmariadb-dev libmariadbclient-dev libmariadb-dev-compat
 ```
 ![](https://github.com/nolt/acore-lxd-image/wiki/images/6.png)
 #### Database configuration
@@ -44,7 +44,7 @@ vim conf/config.sh
   - create build directory, go to it and run "cmake" command; installation directory of AzorethCore will be placed in "/opt/azeroth-server"
 ```
 mkdir build && cd build
-cmake ../ -DCMAKE_INSTALL_PREFIX=/opt/azeroth-server/ -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DWITH_WARNINGS=1 -DTOOLS=0 -DSCRIPTS=1
+cmake ../ -DCMAKE_INSTALL_PREFIX=/opt/azeroth-server/ -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DWITH_WARNINGS=1 -DTOOLS=0 -DSCRIPTS=static
 ```
 ![](https://github.com/nolt/acore-lxd-image/wiki/images/14.png)
 - compile and build binaries (-j NUMBER_OF_CPU_CORES)  
