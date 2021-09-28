@@ -58,7 +58,7 @@ make -j 8 && make install
 ```
 cd /opt/azeroth-server/
 mkdir data && cd data
-wget https://github.com/wowgaming/client-data/releases/download/v11/data.zip
+wget https://github.com/wowgaming/client-data/releases/download/v12/data.zip
 ```
 ![](https://github.com/nolt/acore-lxd-image/wiki/images/17.png)
 - unzip downloaded file
