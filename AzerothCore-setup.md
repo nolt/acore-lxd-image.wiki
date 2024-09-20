@@ -1,19 +1,26 @@
 #### AzerothCore installation
-To install, compile and configure AzerothCore server on LXD container follow this guide.
+To install, compile and configure AzerothCore server on LXD container follow this guide.  
+**WARNING**: Some screenshots can be outdated!
 
 #### Packages installation
 - update apt package list and install necessary packages  
 ```
 apt update
-apt install git cmake make gcc g++ clang libssl-dev libbz2-dev libreadline-dev libncurses-dev libace-6.* libace-dev libboost-all-dev mariadb-server mariadb-client libmariadb-dev libmariadbclient-dev libmariadb-dev-compat
+apt install clang cmake g++ gcc gdb git libboost-all-dev libbz2-dev libmysqlclient-dev libncurses-dev libreadline-dev libssl-dev make mysql-server screen unzip
+apt clean
 ```
 ![](https://github.com/nolt/acore-lxd-image/wiki/images/6.png)
 #### Database configuration
-- create new user with password, grant him access to datases with all privileges
+- create new user with password, grant him access to databases with all privileges
 ```
 DROP USER IF EXISTS 'acore'@'localhost';
-CREATE USER 'acore'@'localhost' IDENTIFIED BY '12345678';
-GRANT ALL PRIVILEGES ON *.* TO 'acore'@'localhost' WITH GRANT OPTION;
+CREATE USER 'acore'@'localhost' IDENTIFIED BY '12345678' WITH MAX_QUERIES_PER_HOUR 0 MAX_CONNECTIONS_PER_HOUR 0 MAX_UPDATES_PER_HOUR 0;
+CREATE DATABASE 'acore_world' DEFAULT CHARACTER SET UTF8MB4 COLLATE utf8mb4_general_ci;
+CREATE DATABASE 'acore_characters' DEFAULT CHARACTER SET UTF8MB4 COLLATE utf8mb4_general_ci;
+CREATE DATABASE 'acore_auth' DEFAULT CHARACTER SET UTF8MB4 COLLATE utf8mb4_general_ci;
+GRANT ALL PRIVILEGES ON 'acore_world' . * TO 'acore'@'localhost' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON 'acore_characters' . * TO 'acore'@'localhost' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON 'acore_auth' . * TO 'acore'@'localhost' WITH GRANT OPTION;
 FLUSH PRIVILEGES;
 \quit
 ```
@@ -44,7 +51,7 @@ vim conf/config.sh
   - create build directory, go to it and run "cmake" command; installation directory of AzorethCore will be placed in "/opt/azeroth-server"
 ```
 mkdir build && cd build
-cmake ../ -DCMAKE_INSTALL_PREFIX=/opt/azeroth-server/ -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DWITH_WARNINGS=1 -DTOOLS=0 -DSCRIPTS=static
+cmake ../ -DCMAKE_INSTALL_PREFIX=/opt/azeroth-server/ -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DWITH_WARNINGS=1 -DTOOLS_BUILD=all -DSCRIPTS=static -DMODULES=static
 ```
 ![](https://github.com/nolt/acore-lxd-image/wiki/images/14.png)
 - compile and build binaries (-j NUMBER_OF_CPU_CORES)  
@@ -58,7 +65,7 @@ make -j 8 && make install
 ```
 cd /opt/azeroth-server/
 mkdir data && cd data
-wget https://github.com/wowgaming/client-data/releases/download/v12/data.zip
+wget https://github.com/wowgaming/client-data/releases/download/v16/data.zip
 ```
 ![](https://github.com/nolt/acore-lxd-image/wiki/images/17.png)
 - unzip downloaded file

@@ -21,7 +21,7 @@ For most question asnerw default. Storage can be set up as loop device, but it's
 
 - launching first container  
 ```
-lxc launch ubuntu:focal acserv
+lxc launch ubuntu:noble acserv
 ```
 ![](https://github.com/nolt/acore-lxd-image/wiki/images/3.png)
 - list your containers  
